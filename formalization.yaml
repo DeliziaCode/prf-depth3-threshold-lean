@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4.
+version: "v0.4"
+
+project:
+  name: "A depth-3 threshold circuit for the ring-LWE pseudorandom function"
+  description: >-
+    Lean 4 formalization of the circuit constructions of the note: (1) for every key (a, s_1..s_k)
+    the function F(x) = ⌊a ∏ s_i^{x_i}⌉_p over R_Q = (ℤ/Q)[z]/(z^n+1), Q = q_1⋯q_t a product of
+    distinct primes q_j ≡ 1 (mod 2n), n a power of 2, is computed by a depth-3 threshold circuit
+    with the gate counts and weight bounds of the note's Theorem 3.1; (2) the depth-2 circuit for
+    the rounded inner product ⌊⟨a, s⟩⌉_2 modulo 2^ℓ (Theorem 4.1(b)); (3) the prime-count bound of
+    Lemma 3.3, with Linnik's theorem as the named hypothesis LinnikBound C₀ L.
+  authors:
+    - "Timothy Werby"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Timothy Werby"
+
+classification:
+  arxiv: ["cs.CC", "cs.CR"]
+  msc2020: ["68Q06", "68Q17", "94A60"]
+
+sources:
+  - title: "Pseudorandom functions in depth-3 majority circuits and a natural-proofs barrier at threshold depth 3 from ring-LWE"
+    authors:
+      - "Timothy Werby"
+    id: "hexagon:2612.02968"
+    type: "Hexagon note"
+    relationship: formalizes
+    note: >-
+      Version 3 of the note. Formalizes Theorem 3.1 (with the note's proof: roots of z^n+1 modulo
+      each q_j, inverse Vandermonde slot transform, discrete logarithms, telescoping, the Chinese
+      remainder combination in layer 2 and the thresholds Θ_l in layer 3), the display before
+      Theorem 4.1 with Theorem 4.1(b), and Lemma 3.3 assuming Linnik's theorem.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: Theorem 3.1 (PRF.depth3_circuit), the display before Theorem 4.1 and Theorem
+    4.1(b) (PRF.wprf_window_depth2), Lemma 3.3 (PRF.primes_below) under the named hypothesis
+    PRF.LinnikBound C₀ L (Linnik's theorem in the form of Theorem 2.2 of De, Kurur, Saha and Saptharishi, STOC 2008, which Mathlib lacks).
+    Not formalized: every cryptographic statement (Corollary 3.2(ii), Theorem 4.1(a),
+    Corollary 4.2, Lemma 6.1, Corollary 6.3 and the corollaries after it), which rest on the
+    reductions of Banerjee–Peikert–Rosen and need a framework for polynomial-time distinguishers;
+    Lemma 2.1 (Goldmann–Håstad–Razborov / Goldmann–Karpinski weight removal) and the majority
+    forms built on it (Corollary 3.2(i), Theorem 4.1(c)); Remark 3.4; the paragraph "Majority
+    circuits in T_3"; Section 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Lean 4.36.0 with Mathlib v4.36.0; the agent wrote the Lean files and compiled them with lake, from the author's note"
+      cost:
+        wall_time: "a few hours of agent time"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The informal proof is from the author's note (itself produced with AI assistance, as
+    disclosed in that note). The Lean statements and proofs were written by an AI agent
+    from the note; the author has not yet audited the Lean code line by line.
+
+fidelity:
+  divergences: >-
+    (1) Threshold gates are [Σ w_i y_i ≥ θ] with integer weights; the circuit is written out
+    layer by layer inside the statement. (2) Layer-3 weights lie in {-1, 0, 1}, 0 meaning no wire
+    (the note: weights ±1 on the wires present). (3) Bounds with /2 and /4 are stated multiplied
+    out (4|Λ| < Q(q_t-1)², 2·#G2 ≤ n²pt(q_t-1)²). (4) Lemma 3.3 is stated as "at least t primes
+    q < C₀(16n²t)^L with q ≡ 1 (mod 2n) and q > 2nt", equivalent to the note's "the t least such
+    primes are below the bound"; C₀ and L are natural numbers. (5) Theorem 4.1(b) omits the
+    hypotheses n ≥ 1 and ℓ ≤ poly(n), which the circuit identity does not use.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The Challenge statements were compared line by line against the note by a fresh instance of
+    the same AI model that did not write them (verdict: match; the differences it noted are listed
+    under fidelity and status.scope). No human review and no review by a different AI system yet.
+
+alignment:
+  namespace: "PRF"
+  statements:
+    - source: "Theorem 3.1"
+      lean: "PRF.depth3_circuit"
+      module: "Challenge"
+      status: proved
+    - source: "Display before Theorem 4.1 and Theorem 4.1(b)"
+      lean: "PRF.wprf_window_depth2"
+      module: "Challenge"
+      status: proved
+    - source: "Lemma 3.3 (assuming Linnik's theorem)"
+      lean: "PRF.primes_below"
+      module: "Challenge"
+      status: proved
+
+acknowledgements: "Lean 4, Mathlib, and the Palomar template."

@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["PRF.depth3_circuit", "PRF.wprf_window_depth2", "PRF.primes_below"],
+  "definition_names": ["PRF.thr", "PRF.roundTo", "PRF.ringCoeff", "PRF.prfOut", "PRF.ipVec", "PRF.wprf", "PRF.LinnikBound"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
